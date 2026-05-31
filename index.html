@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quà tặng 1/6 cho Em yêu 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #ffe6f0, #fff0fa);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow-x: hidden; /* Chỉ ẩn thanh cuộn ngang */
+    }
+
+    .message {
+      text-align: center;
+      font-size: 1.5rem; /* Chữ nhỏ lại một chút cho phone */
+      color: #ff69b4;
+      animation: fadeIn 2s ease-in-out, pulse 3s infinite;
+      max-width: 100%;
+      z-index: 10;
+    }
+
+    .heart {
+      position: fixed; /* Cố định để tim luôn bay trên màn hình kể cả khi cuộn */
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite, sway 2s ease-in-out infinite;
+      z-index: 1; /* Nằm dưới chữ và nút */
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% { bottom: -10%; opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(720deg); opacity: 0; }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(45deg) translateX(0); }
+      50% { transform: rotate(45deg) translateX(10px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+      z-index: 10;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden-message {
+      margin-top: 25px;
+      max-width: 95%; /* Mở rộng tối đa trên mobile */
+      display: none;
+      font-size: 1.1rem;
+      line-height: 1.6; /* Giãn dòng cho dễ đọc */
+      color: #d63384;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+      z-index: 10;
+      padding-bottom: 40px; /* Thêm khoảng trống dưới cùng */
+    }
+
+    /* Điều chỉnh lại cho màn hình lớn hơn (Tablet, PC) */
+    @media (min-width: 600px) {
+      .message {
+        font-size: 1.8rem;
+      }
+      .hidden-message {
+        max-width: 80%;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="message">💖 Chúc bé iuu một Ngày 1/6 thật ngọt ngào và đáng nhớ 💖</div>
+  <button class="btn" onclick="showHiddenMessage()">Chạm vào đây nè!</button>
+  <div class="hidden-message" id="hiddenMessage">
+    Dù ở ngoài kia bé có phải gồng mình làm một cô gái trưởng thành và mạnh mẽ đến đâu, thì khi ở cạnh anh, bé lúc nào cũng là cô bé đáng yêu, hay bướng bỉnh và cần được anh che chở nhất. 🧸✨ <br><br>Nhìn lại chặng đường hơn một năm qua mình nắm tay nhau, điều khiến anh cảm thấy bình yên và hạnh phúc nhất chính là được nhìn thấy nụ cười vô tư của bé mỗi ngày. Anh lúc nào cũng muốn yêu thương, chiều chuộng để bé mãi giữ được sự hồn nhiên và rạng rỡ ấy. Nhớ nhé, trưởng thành và mạnh mẽ là việc để đối phó với thế giới, còn làm nũng và được yêu thương là việc của bé khi ở cạnh anh. 🌻💖<br><br>Chúc bé hưm của anh ngày 1/6 thật nhiều niềm vui, lúc nào cũng giữ được sự vô tư, ngok nghek và luôn bình an trong vòng tay anh nhé. Yêu bé nhiều lắm! ❤️🍓
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + "vw";
+      // Chỉnh tốc độ bay ngẫu nhiên
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 300); // Giảm tần suất tạo tim một chút để không bị lag máy
+
+    function showHiddenMessage() {
+      document.getElementById('hiddenMessage').style.display = 'block';
+      // Ẩn nút đi sau khi bấm để giao diện gọn gàng hơn
+      document.querySelector('.btn').style.display = 'none'; 
+    }
+  </script>
+</body>
+</html>
